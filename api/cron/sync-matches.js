@@ -144,6 +144,8 @@ function parseGameBlock(block, roundNumber, deltaMs = null) {
 
 const TIME_RE = /^\d{1,2}:\d{2}$/
 
+const ROUND_HEADER_RE = /<div class="(?:cmp_stg_ttl|block_title)">(\d+)-й тур<\/div>/
+
 function computeTzDeltaMs(html) {
   // Самокалибровка таймзоны: реальное время (startDate) минус сырое время
   // (statusText как +03) даёт сдвиг, под который рендерит страницу IP-гео.
@@ -151,7 +153,7 @@ function computeTzDeltaMs(html) {
   // Если подходящего блока нет, возвращаем null, а не 0: нулевой сдвиг
   // неотличим от «калибровка прошла и IP в Москве» и молча записывал бы
   // время по гео запросившего (с сервера США 14:00 МСК уехало бы в 07:00).
-  const sections = html.split(/(?=<div class="cmp_stg_ttl">)/)
+  const sections = html.split(/(?=<div class="(?:cmp_stg_ttl|block_title)">\d+-й тур<\/div>)/)
 
   for (const section of sections) {
     const blocks = section.split(/<div class="game_block /).slice(1)
@@ -180,13 +182,11 @@ function computeTzDeltaMs(html) {
 
 function parseMatchesFromHTML(html, deltaMs) {
   const matches = []
-  const sections = html.split(/(?=<div class="cmp_stg_ttl">)/)
+  const sections = html.split(/(?=<div class="(?:cmp_stg_ttl|block_title)">\d+-й тур<\/div>)/)
   const rawBlocks = []
 
   for (const section of sections) {
-    const roundMatch = section.match(
-      /<div class="cmp_stg_ttl">(\d+)-й тур<\/div>/
-    )
+    const roundMatch = section.match(ROUND_HEADER_RE)
     if (!roundMatch) continue
 
     const roundNumber = parseInt(roundMatch[1])
@@ -469,10 +469,17 @@ export default async function handler(req, res) {
     const resultMatches = resultsHtml ? parseMatchesFromHTML(resultsHtml, tzDeltaMs) : []
     const liveScores = liveHtml ? parseLiveScoresFromHTML(liveHtml) : []
     log.push(`Parsed ${scheduleMatches.length} scheduled, ${resultMatches.length} finished, ${liveScores.length} live`)
+    if (scheduleHtml && scheduleMatches.length === 0) {
+      errors.push('Schedule parsed 0 matches — вероятно, сломался парсер/разметка soccer365')
+    }
+    if (resultsHtml && resultMatches.length === 0) {
+      errors.push('Results parsed 0 matches — вероятно, сломался парсер/разметка soccer365')
+    }
 
     // ── 2. Snapshot current rows + detect changes vs parsed data ──
     const finishedParsed = resultMatches.filter(m => m.status === 'FINISHED')
     const existingMap = new Map()
+    const existingByTeams = new Map()
 
     const matchesSnapshot = await supabase
       .from('matches')
@@ -484,6 +491,7 @@ export default async function handler(req, res) {
     } else {
       for (const row of matchesSnapshot.data ?? []) {
         existingMap.set(`${row.round}|${row.home_team}|${row.away_team}`, row)
+        existingByTeams.set(`${row.home_team}|${row.away_team}`, row)
       }
     }
 
@@ -579,9 +587,10 @@ export default async function handler(req, res) {
 
     // Live scores override (highest priority)
     for (const live of liveScores) {
-      // Live matches might be in any round — find by team names
+      let matchedKey = null
       for (const [key, m] of matchMap) {
         if (m.home_team === live.home_team && m.away_team === live.away_team) {
+          matchedKey = key
           matchMap.set(key, {
             ...m,
             home_score: live.home_score,
@@ -591,20 +600,27 @@ export default async function handler(req, res) {
           break
         }
       }
-      // If no match in our map, add it with unknown round
-      if (!Array.from(matchMap.values()).some(
-        m => m.home_team === live.home_team && m.away_team === live.away_team
-      )) {
-        matchMap.set(`live|${live.home_team}|${live.away_team}`, {
-          home_team: live.home_team,
-          away_team: live.away_team,
-          match_date: new Date().toISOString(),
-          status: live.status,
-          home_score: live.home_score,
-          away_score: live.away_score,
-          round: live.round ?? 0,
-        })
+      if (matchedKey) continue
+
+      const known = existingByTeams.get(`${live.home_team}|${live.away_team}`)
+      const round = live.round ?? known?.round
+      if (!round) {
+        errors.push(`Live match skipped (round unresolved): ${live.home_team} - ${live.away_team}`)
+        continue
       }
+
+      const key = `${round}|${live.home_team}|${live.away_team}`
+      const existing = matchMap.get(key) ?? known
+      matchMap.set(key, {
+        ...(existing || {}),
+        home_team: live.home_team,
+        away_team: live.away_team,
+        home_score: live.home_score,
+        away_score: live.away_score,
+        status: live.status,
+        round,
+        ...(existing?.match_date ? { match_date: existing.match_date } : {}),
+      })
     }
 
     const allMatches = Array.from(matchMap.values())
