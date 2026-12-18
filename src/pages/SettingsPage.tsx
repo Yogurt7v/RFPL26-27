@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getSecurityQuestion, setSecurityQuestion, SECURITY_QUESTIONS } from '../api/auth'
 import { LogoutIcon } from '../components/Icons'
 import { PredictionResults } from '../components/PredictionResults'
+import { PageWatermark } from '../components/PageWatermark'
 import { checkForUpdate } from '../hooks/usePWAUpdate'
 import { APP_VERSION } from '../config'
 
@@ -98,6 +99,7 @@ export function SettingsPage() {
 
   return (
     <div className="page">
+      <PageWatermark logos={['/favicon/favicon-96x96.png']} />
       <div className="settings">
         <h2 className="settings__title">Настройки</h2>
 

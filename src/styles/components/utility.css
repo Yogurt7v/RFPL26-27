@@ -15,9 +15,11 @@
 
 .error-boundary__retry {
   padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--color-primary);
-  color: white;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 88%, white), var(--color-primary));
+  color: var(--color-text-on-primary);
   border-radius: var(--radius-md);
+  font-weight: 500;
+  box-shadow: 0 1px 0 var(--surface-highlight) inset, 0 6px 16px -8px color-mix(in srgb, var(--color-primary) 65%, transparent);
 }
 
 /* Spinner (bar) */
@@ -31,7 +33,7 @@
 .spinner__bar {
   width: 48px;
   height: 3px;
-  background: var(--color-border);
+  background: color-mix(in srgb, var(--color-border) 70%, transparent);
   border-radius: 2px;
   overflow: hidden;
   position: relative;
@@ -44,7 +46,7 @@
   left: -40%;
   width: 40%;
   height: 100%;
-  background: var(--color-primary);
+  background: var(--league-line);
   border-radius: 2px;
   animation: spinner-slide 1s ease-in-out infinite;
 }
@@ -114,9 +116,9 @@
   padding: clamp(20px, 5vw, 32px);
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
   color: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.4),
+    var(--surface-shadow-hover),
     0 0 32px rgba(26, 114, 181, 0.35);
   animation: banner-scale-in 0.3s ease-out;
   text-align: center;

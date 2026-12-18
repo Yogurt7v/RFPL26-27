@@ -4,11 +4,22 @@
   overflow-x: auto;
 }
 
-.standings-table__title {
+.standings-table__title,
+.leaderboard-table__title {
+  font-family: var(--font-display);
   font-size: var(--font-size-xl);
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: var(--spacing-md);
+}
+
+.standings-table .table-scroll {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--surface-shadow), inset 0 1px 0 var(--surface-highlight);
 }
 
 .standings-table__table {
@@ -21,21 +32,26 @@
 .standings-table__td {
   padding: var(--spacing-sm);
   text-align: center;
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-sm);
 }
 
 .standings-table__th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   font-size: var(--font-size-xs);
   font-weight: 500;
   color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid var(--color-border);
+  letter-spacing: 0.08em;
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, var(--color-primary));
 }
 
 .standings-table__td {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
 }
 
 .standings-table__row:last-child .standings-table__td {
@@ -66,6 +82,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
+  font-family: var(--font-numeric);
   font-size: 11px;
   font-weight: 700;
 }
@@ -97,20 +114,50 @@
   gap: var(--spacing-sm);
 }
 
+/* Zone rows: top / playoff / relegation */
+.standings-table__row--top .standings-table__td {
+  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+.standings-table__row--top .standings-table__td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.standings-table__row--playoff .standings-table__td {
+  background-color: color-mix(in srgb, var(--color-warning) 5%, transparent);
+}
+
+.standings-table__row--playoff .standings-table__td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-warning);
+}
+
+.standings-table__row--relegation .standings-table__td {
+  background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.standings-table__row--relegation .standings-table__td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.standings-table__row:hover .standings-table__td {
+  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
 /* Leaderboard Table */
 .leaderboard-table {
   width: 100%;
 }
 
-.leaderboard-table__title {
-  font-size: var(--font-size-xl);
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-md);
+.leaderboard-table .table-scroll {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--surface-shadow), inset 0 1px 0 var(--surface-highlight);
 }
 
 .leaderboard-table__table {
   width: 100%;
+  min-width: 440px;
   border-collapse: collapse;
 }
 
@@ -118,21 +165,26 @@
 .leaderboard-table__td {
   padding: var(--spacing-sm);
   text-align: left;
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-sm);
 }
 
 .leaderboard-table__th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   font-size: var(--font-size-xs);
   font-weight: 500;
   color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid var(--color-border);
+  letter-spacing: 0.08em;
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, var(--color-primary));
 }
 
 .leaderboard-table__td {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
 }
 
 .leaderboard-table__row:last-child .leaderboard-table__td {
@@ -153,7 +205,70 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Podium rows */
+.leaderboard-table__row--podium-1 .leaderboard-table__td {
+  background-color: color-mix(in srgb, var(--color-gold) 6%, transparent);
+}
+
+.leaderboard-table__row--podium-1 .leaderboard-table__td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+.leaderboard-table__row--podium-2 .leaderboard-table__td {
+  background-color: color-mix(in srgb, #A0A4A8 5%, transparent);
+}
+
+.leaderboard-table__row--podium-2 .leaderboard-table__td:first-child {
+  box-shadow: inset 3px 0 0 #A0A4A8;
+}
+
+.leaderboard-table__row--podium-3 .leaderboard-table__td {
+  background-color: color-mix(in srgb, #CD7F32 5%, transparent);
+}
+
+.leaderboard-table__row--podium-3 .leaderboard-table__td:first-child {
+  box-shadow: inset 3px 0 0 #CD7F32;
+}
+
+.leaderboard-table__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-family: var(--font-numeric);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-on-primary);
+}
+
+.leaderboard-table__row--podium-1 .leaderboard-table__rank {
+  background-color: var(--color-gold);
+}
+
+.leaderboard-table__row--podium-2 .leaderboard-table__rank {
+  background-color: #A0A4A8;
+}
+
+.leaderboard-table__row--podium-3 .leaderboard-table__rank {
+  background-color: #CD7F32;
+}
+
+.leaderboard-table__row:hover .leaderboard-table__td {
+  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+/* Current user stays distinct, including on podium rows */
 .leaderboard-table__row--current {
   background-color: var(--color-primary-light);
   border-left: 3px solid var(--color-primary);
+}
+
+.leaderboard-table__row--current .leaderboard-table__td {
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.leaderboard-table__row--current .leaderboard-table__td:first-child {
+  box-shadow: none;
 }

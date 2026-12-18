@@ -57,9 +57,8 @@
     padding: var(--spacing-md);
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: 0px 8px 32px 0px rgba(0, 0, 0, 0.15);
-    /*background-color: rgba(255, 255, 255, 1);*/
+    border-radius: var(--radius-xl);
+    box-shadow: var(--surface-shadow), inset 0 1px 0 var(--surface-highlight);
   }
 
   .match-list__day-header {
@@ -87,22 +86,49 @@
 
   .bottom-nav {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: var(--bottom-nav-height);
+    bottom: 16px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
     flex-direction: row;
     justify-content: center;
-    gap: var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-top: 1px solid var(--color-border);
-    border-bottom: none;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--nav-dock-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--surface-shadow);
   }
 
   .bottom-nav__item {
     flex: none;
     flex-direction: row;
     gap: var(--spacing-xs);
+    height: auto;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .bottom-nav__item:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  }
+
+  .bottom-nav__item--active {
+    background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  .bottom-nav__item--active::before {
+    display: none;
+  }
+
+  .bottom-nav__item:hover .bottom-nav__icon,
+  .bottom-nav__item--active .bottom-nav__icon {
+    transform: translateY(-2px) scale(1.06);
   }
 
   .header__username {
@@ -160,67 +186,6 @@
   }
 }
 
-/* Login Page — Mobile (< 768px) */
-@media (max-width: 767px) {
-  .login-page {
-    flex-direction: row;
-  }
-
-  .login-brand {
-    flex: 0 0 35%;
-    padding: var(--spacing-md);
-  }
-
-  .login-brand__icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .login-brand__title {
-    font-size: 1.1rem;
-  }
-
-  .login-brand__subtitle {
-    display: none;
-  }
-
-  .login-form {
-    flex: 1;
-    padding: var(--spacing-md);
-  }
-
-  .login-form__inner {
-    max-width: none;
-  }
-}
-
-/* Login Page — Very small screens (< 360px) */
-@media (max-width: 359px) {
-  .login-brand {
-    flex: 0 0 30%;
-    padding: var(--spacing-sm);
-  }
-
-  .login-brand__icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .login-brand__title {
-    font-size: 0.9rem;
-  }
-
-  .tabs {
-    padding: 2px;
-  }
-
-  .tabs__btn {
-    padding: 6px 8px;
-    font-size: var(--font-size-xs);
-  }
-}
-
 /* Горизонтальный режим на мобильных */
 @media (max-height: 500px) and (orientation: landscape) {
   .header {
@@ -237,36 +202,5 @@
 
   .bottom-nav__label {
     display: none;
-  }
-}
-
-/* Login Page — Landscape on mobile */
-@media (max-height: 500px) and (orientation: landscape) {
-  .login-page {
-    flex-direction: row;
-  }
-
-  .login-brand {
-    flex: 0 0 40%;
-    flex-direction: column;
-    padding: var(--spacing-md);
-  }
-
-  .login-brand__icon {
-    width: 36px;
-    height: 36px;
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .login-brand__title {
-    font-size: 1.2rem;
-  }
-
-  .login-brand__subtitle {
-    display: none;
-  }
-
-  .login-form {
-    padding: var(--spacing-md);
   }
 }

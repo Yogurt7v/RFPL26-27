@@ -3,6 +3,18 @@ import { getStandings, getCachedStandings } from '../api/standings'
 import { getTeamByName } from '../lib/teams'
 import { DataStatusChip } from './DataStatusChip'
 
+function getRowClass(position: number): string {
+  let zone = ''
+  if (position <= 3) {
+    zone = 'standings-table__row--top'
+  } else if (position >= 13 && position <= 14) {
+    zone = 'standings-table__row--playoff'
+  } else if (position >= 15) {
+    zone = 'standings-table__row--relegation'
+  }
+  return `standings-table__row ${zone}`.trim()
+}
+
 export function StandingsTable() {
   const { data: standings = [], isLoading, error } = useQuery({
     queryKey: ['standings'],
@@ -36,7 +48,7 @@ export function StandingsTable() {
             </thead>
             <tbody>
               {Array.from({ length: 16 }).map((_, i) => (
-                <tr key={i} className="standings-table__row">
+                <tr key={i} className={getRowClass(i + 1)}>
                   <td className="standings-table__td standings-table__td--pos">
                     <div className="skeleton" style={{ width: 20, height: 14 }} />
                   </td>
@@ -99,7 +111,7 @@ export function StandingsTable() {
             {standings.map(row => {
               const team = getTeamByName(row.teamName)
               return (
-                <tr key={row.teamId} className="standings-table__row">
+                <tr key={row.teamId} className={getRowClass(row.position)}>
                   <td className="standings-table__td standings-table__td--pos">
                     {row.position <= 3 ? (
                       <span className={`standings-table__pos-badge standings-table__pos-badge--${row.position}`}>

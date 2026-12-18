@@ -31,6 +31,15 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --surface-highlight: rgba(255, 255, 255, 0.7);
+  --surface-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.18);
+  --surface-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 16px 36px -14px rgba(16, 24, 40, 0.24);
+  --page-glow-primary: rgba(26, 114, 181, 0.07);
+  --page-glow-accent: rgba(230, 51, 58, 0.05);
+  --page-stripe: rgba(26, 114, 181, 0.035);
+  --focus-ring: rgba(26, 114, 181, 0.35);
+  --header-bg: rgba(255, 255, 255, 0.86);
+  --nav-dock-bg: rgba(255, 255, 255, 0.84);
 }
 
 /* Тёмная тема */
@@ -65,6 +74,15 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --surface-highlight: rgba(255, 255, 255, 0.06);
+  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  --surface-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  --page-glow-primary: rgba(59, 159, 232, 0.12);
+  --page-glow-accent: rgba(255, 85, 85, 0.07);
+  --page-stripe: rgba(255, 255, 255, 0.025);
+  --focus-ring: rgba(59, 159, 232, 0.5);
+  --header-bg: rgba(26, 32, 53, 0.86);
+  --nav-dock-bg: rgba(26, 32, 53, 0.88);
 }
 
 /* Размеры шрифта */

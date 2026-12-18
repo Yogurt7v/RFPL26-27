@@ -14,7 +14,7 @@ html {
 
 body {
   font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-color: var(--color-bg);
+  background-color: transparent;
   color: var(--color-text);
   line-height: 1.5;
   font-weight: 400;
@@ -22,6 +22,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   min-height: 100dvh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 10% -10%, var(--page-glow-primary), transparent 65%),
+    radial-gradient(760px 460px at 100% 0%, var(--page-glow-accent), transparent 62%),
+    repeating-linear-gradient(-45deg, transparent 0 48px, var(--page-stripe) 48px 56px);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 a {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { LeaderboardTable } from '../components/LeaderboardTable'
+import { PageWatermark } from '../components/PageWatermark'
 import { useAuth } from '../hooks/useAuth'
 import { cacheGet, cacheSet } from '../api/cache'
 
@@ -30,6 +31,7 @@ export function LeaderboardPage() {
 
   return (
     <div className="page">
+      <PageWatermark logos={['/favicon/favicon-96x96.png']} />
       <LeaderboardTable currentUserId={user?.id} />
     </div>
   )

@@ -18,6 +18,16 @@
   /* Шрифт счёта */
   --font-score: 'Oswald', sans-serif;
 
+  /* Шрифтовые роли */
+  --font-display: 'Russo One', sans-serif;
+  --font-numeric: 'Oswald', sans-serif;
+
+  /* Скругления (доп.) */
+  --radius-xl: 16px;
+
+  /* Градиент-линия лиги */
+  --league-line: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+
   /* Палитра РПЛ */
   --color-primary: #1A72B5;
   --color-primary-hover: #155D94;

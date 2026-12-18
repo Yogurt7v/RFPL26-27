@@ -9,7 +9,7 @@
   background: linear-gradient(
     90deg,
     var(--color-bg-secondary) 25%,
-    var(--color-border) 50%,
+    color-mix(in srgb, var(--color-border) 85%, var(--color-bg-secondary)) 50%,
     var(--color-bg-secondary) 75%
   );
   background-size: 200% 100%;
@@ -23,6 +23,16 @@
   to { opacity: 1; }
 }
 
+@keyframes contentEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .content-enter {
-  animation: fadeInContent 300ms ease;
+  animation: contentEnter 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-enter { animation: none; }
+  .skeleton { animation: none; }
 }

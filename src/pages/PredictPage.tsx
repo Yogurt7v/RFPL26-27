@@ -7,6 +7,8 @@ import { DataStatusChip } from '../components/DataStatusChip'
 import { getResults, getCachedResults, getSchedule, getCachedSchedule, type ScheduleEntry, type ResultEntry } from '../api/matches'
 import { getStandings, type Standing } from '../api/standings'
 import { getTeamLastResults } from '../lib/form'
+import { getTeamByName } from '../lib/teams'
+import { PageWatermark } from '../components/PageWatermark'
 import { useAuth } from '../hooks/useAuth'
 
 function isMatchOpen(match: ScheduleEntry): boolean {
@@ -43,6 +45,12 @@ export function PredictPage() {
   })
 
   const match = matches.find((m: ScheduleEntry) => m.id === matchId)
+  const watermarkLogos = match
+    ? [
+        getTeamByName(match.homeTeam)?.logoLarge,
+        getTeamByName(match.awayTeam)?.logoLarge,
+      ].filter((logo): logo is string => !!logo)
+    : []
 
   const { data: existingPrediction, isLoading: isLoadingPrediction, error } = useQuery({
     queryKey: ['predictions', 'detail', user?.id, match?.homeTeam, match?.awayTeam, match?.round],
@@ -265,6 +273,7 @@ export function PredictPage() {
   if (matchClosed) {
     return (
       <div className="page">
+        <PageWatermark logos={watermarkLogos} />
         {initialValues ? (
           <>
             <DataStatusChip
@@ -354,6 +363,7 @@ export function PredictPage() {
 
   return (
     <div className="page">
+      <PageWatermark logos={watermarkLogos} />
       <DataStatusChip
         sources={[{
           queryKey: ['predictions', 'detail', user?.id, match?.homeTeam, match?.awayTeam, match?.round],

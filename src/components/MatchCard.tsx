@@ -1,7 +1,47 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { getTeamByName } from '../lib/teams'
 import { formatWeekday } from '../lib/format'
 import { GlassCard } from './GlassCard'
+
+function hashString(value: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function seededRange(key: string, min: number, max: number): number {
+  const unit = (hashString(key) % 1000) / 1000
+  return min + unit * (max - min)
+}
+
+function seededSign(key: string): number {
+  return hashString(key) % 2 === 0 ? 1 : -1
+}
+
+function emblemMotion(matchId: string, side: 'home' | 'away'): CSSProperties {
+  const duration = seededRange(`${matchId}:${side}:dur`, 16, 26)
+  const delay = seededRange(`${matchId}:${side}:delay`, 2, 20)
+  const dx = seededRange(`${matchId}:${side}:dx`, 6, 14) * seededSign(`${matchId}:${side}:dx-sign`)
+  const dy = seededRange(`${matchId}:${side}:dy`, 4, 12) * seededSign(`${matchId}:${side}:dy-sign`)
+  const dr = seededRange(`${matchId}:${side}:rot`, 4, 10) * seededSign(`${matchId}:${side}:rot-sign`)
+
+  return {
+    '--wm-dur': `${duration.toFixed(2)}s`,
+    '--wm-delay': `-${delay.toFixed(2)}s`,
+    '--wm-dx': `${dx.toFixed(1)}px`,
+    '--wm-dy': `${dy.toFixed(1)}px`,
+    '--wm-dr': `${dr.toFixed(1)}deg`,
+  } as CSSProperties
+}
+
+function cardMotion(matchId: string): CSSProperties {
+  return {
+    '--sheen-delay': `${seededRange(`${matchId}:sheen`, 0, 6).toFixed(2)}s`,
+  } as CSSProperties
+}
 
 interface Starlet {
   letter: string
@@ -31,6 +71,7 @@ interface MatchCardProps {
 }
 
 export function MatchCard({
+  matchId,
   homeTeam,
   awayTeam,
   date,
@@ -66,15 +107,16 @@ export function MatchCard({
     <div
       id={id}
       className={`match-card match-card--${status.toLowerCase()}${isNext ? ' match-card--next' : ''}${glowClass}`}
+      style={cardMotion(matchId)}
       {...(onClick ? { onClick, role: 'button' as const, tabIndex: 0 } : {})}
     >
       {hasPredicted && <div className="match-card__predicted">✓</div>}
 
       {home?.logoLarge && (
-        <img loading="lazy" decoding="async" className="match-card__watermark match-card__watermark--home" src={home.logoLarge} alt="" />
+        <img loading="lazy" decoding="async" className="match-card__watermark match-card__watermark--home" src={home.logoLarge} alt="" style={emblemMotion(matchId, 'home')} />
       )}
       {away?.logoLarge && (
-        <img loading="lazy" decoding="async" className="match-card__watermark match-card__watermark--away" src={away.logoLarge} alt="" />
+        <img loading="lazy" decoding="async" className="match-card__watermark match-card__watermark--away" src={away.logoLarge} alt="" style={emblemMotion(matchId, 'away')} />
       )}
 
       {onFavoriteToggle && (

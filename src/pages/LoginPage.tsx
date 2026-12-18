@@ -137,12 +137,19 @@ export function LoginPage() {
   return (
     <div className="login-page">
       <div className="login-brand">
+        <div className="login-brand__emblems" aria-hidden="true">
+          <img className="login-brand__emblem login-brand__emblem--1" src="/icons/teams/large/zenit.png" alt="" loading="lazy" decoding="async" />
+          <img className="login-brand__emblem login-brand__emblem--2" src="/icons/teams/large/spartak.png" alt="" loading="lazy" decoding="async" />
+          <img className="login-brand__emblem login-brand__emblem--3" src="/icons/teams/large/krasnodar.png" alt="" loading="lazy" decoding="async" />
+          <img className="login-brand__emblem login-brand__emblem--4" src="/icons/teams/large/cska.png" alt="" loading="lazy" decoding="async" />
+        </div>
         <img className="login-brand__icon" src="/favicon/favicon-96x96.png" alt="Рфпл" />
         <h1 className="login-brand__title">РПЛ<br />Прогнозы</h1>
         <p className="login-brand__subtitle">Прогнозы матчей РПЛ 2026/2027</p>
       </div>
       <div className="login-form">
         <div className="login-form__inner">
+          <p className="login-form__eyebrow">Вход в аккаунт</p>
           <div className="tabs">
             <span
               className="tabs__indicator"

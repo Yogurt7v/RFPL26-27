@@ -1,10 +1,13 @@
 /* Check (Betting Slip) */
 .check {
+  --check-hairline: color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+  position: relative;
   background-color: var(--color-bg-card);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 5%, transparent) 0, transparent 140px);
   border: 2px dashed var(--color-primary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--surface-shadow), inset 0 1px 0 var(--surface-highlight);
 }
 
 .check--skeleton {
@@ -162,7 +165,12 @@
 
 /* ── Header ─────────────────────────────── */
 .check__header {
+  position: relative;
   background: var(--color-primary);
+  background-image: var(--league-line);
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 3px;
   padding: var(--spacing-sm) var(--spacing-md);
   text-align: center;
 }
@@ -172,9 +180,10 @@
 }
 
 .check__title {
-  color: white;
-  font-weight: 300;
-  letter-spacing: 3px;
+  color: var(--color-text-on-primary);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   font-size: var(--font-size-xs);
   text-transform: uppercase;
 }
@@ -182,7 +191,7 @@
 /* ── Match block ────────────────────────── */
 .check__match {
   padding: var(--spacing-md);
-  border-bottom: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--check-hairline);
   text-align: center;
 }
 
@@ -223,7 +232,7 @@
   align-items: start;
   gap: var(--spacing-md);
   padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--check-hairline);
 }
 
 .check__form-side {
@@ -241,6 +250,7 @@
 }
 
 .check__form-pos {
+  font-family: var(--font-numeric);
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -275,11 +285,11 @@
   padding: 0 3px;
   border: none;
   border-radius: var(--radius-sm);
-  font-family: inherit;
+  font-family: var(--font-numeric);
   font-size: 10px;
   font-weight: 600;
   line-height: 1;
-  color: #fff;
+  color: var(--color-text-on-primary);
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
 }
@@ -315,7 +325,7 @@
 }
 
 .check__form-dot--active {
-  box-shadow: 0 0 0 2px var(--color-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
   transform: translateY(-1px);
 }
 
@@ -352,7 +362,7 @@
 .check__form-row--active {
   border-color: var(--color-primary);
   background: var(--color-primary-light);
-  box-shadow: 0 0 0 1px var(--color-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
   transform: translateX(2px);
 }
 
@@ -395,15 +405,15 @@
 }
 
 .check__section-label {
-  font-weight: 600;
+  font-family: var(--font-numeric);
+  font-weight: 500;
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
 }
 
 /* ── Outcome toggle ─────────────────────── */
-/* Outcome toggle */
 .check__outcome-toggle {
   display: flex;
   gap: var(--spacing-sm);
@@ -415,6 +425,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  min-height: 56px;
   padding: var(--spacing-sm) var(--spacing-md);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -422,20 +433,23 @@
   font-size: var(--font-size-md);
   background-color: var(--color-bg);
   color: var(--color-text);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
 }
 
 .check__outcome-btn:hover {
   border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 6%, var(--color-bg));
 }
 
 .check__outcome-btn--active {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-light);
   border-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .check__outcome-main {
+  font-family: var(--font-numeric);
   font-size: var(--font-size-md);
   font-weight: 700;
 }
@@ -470,12 +484,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .check__outcome-hint {
-    animation: none;
-  }
-}
-
 /* Score selects */
 .check__score-selects {
   display: flex;
@@ -486,7 +494,9 @@
 
 .check__score-select {
   width: 72px;
+  min-height: 44px;
   text-align: center;
+  font-family: var(--font-numeric);
   font-size: var(--font-size-lg);
   font-weight: 500;
   padding: var(--spacing-sm);
@@ -501,10 +511,11 @@
 .check__score-select:focus {
   border-color: var(--color-primary);
   outline: none;
-  box-shadow: var(--input-focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .check__score-sep {
+  font-family: var(--font-numeric);
   font-size: var(--font-size-lg);
   font-weight: 300;
   color: var(--color-text-secondary);
@@ -547,11 +558,13 @@
 }
 
 .check__goals-select {
+  min-height: 40px;
   padding: var(--spacing-xs) var(--spacing-sm);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   color: var(--color-text);
+  font-family: var(--font-numeric);
   font-size: var(--font-size-sm);
   cursor: pointer;
 }
@@ -559,7 +572,7 @@
 .check__goals-select:focus {
   border-color: var(--color-primary);
   outline: none;
-  box-shadow: var(--input-focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 /* ── Divider ────────────────────────────── */
@@ -567,8 +580,8 @@
   height: 1px;
   background: repeating-linear-gradient(
     90deg,
-    var(--color-border) 0px,
-    var(--color-border) 4px,
+    var(--check-hairline) 0px,
+    var(--check-hairline) 4px,
     transparent 4px,
     transparent 8px
   );
@@ -578,7 +591,7 @@
 /* ── Footer ─────────────────────────────── */
 .check__footer {
   padding: var(--spacing-md);
-  border-top: 1px dashed var(--color-border);
+  border-top: 1px dashed var(--check-hairline);
 }
 
 .check__tear-line {
@@ -595,13 +608,15 @@
 
 .check__submit {
   width: 100%;
+  min-height: 44px;
   padding: var(--spacing-md);
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-on-primary);
   border-radius: var(--radius-md);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--font-size-md);
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
   transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -642,10 +657,11 @@
   font-size: var(--font-size-lg);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  border-bottom: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--check-hairline);
 }
 
 .check__saved-match .check__score {
+  font-family: var(--font-numeric);
   color: var(--color-primary);
   font-weight: 500;
   margin: 0 var(--spacing-sm);
@@ -664,7 +680,7 @@
 }
 
 .check__summary-row + .check__summary-row {
-  border-top: 1px dotted var(--color-border);
+  border-top: 1px dotted var(--check-hairline);
 }
 
 .check__summary-label {
@@ -672,16 +688,17 @@
 }
 
 .check__summary-value {
+  font-family: var(--font-numeric);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .check__summary-correct {
-  color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
 }
 
 .check__summary-wrong {
-  color: var(--color-accent);
+  color: color-mix(in srgb, var(--color-error) 85%, var(--color-text));
 }
 
 /* ── Winnings badge ─────────────────────── */
@@ -690,21 +707,22 @@
   padding: var(--spacing-md);
   margin: var(--spacing-md);
   background: linear-gradient(135deg, var(--color-winnings-bg) 0%, var(--color-winnings-bg-end) 100%);
-  border: 1px solid var(--color-success);
+  border: 1px solid color-mix(in srgb, var(--color-success) 55%, var(--color-border));
   border-radius: var(--radius-md);
 }
 
 .check__winnings--penalty {
   background: linear-gradient(135deg, var(--color-winnings-penalty-bg) 0%, var(--color-winnings-penalty-bg-end) 100%);
-  border-color: var(--color-error);
+  border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-border));
 }
 
 .check__winnings-label {
+  font-family: var(--font-numeric);
   font-size: var(--font-size-xs);
-  color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 300;
+  letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
 .check__submit--edit {
@@ -747,18 +765,17 @@
   height: 20px;
 }
 
-
-
 .check__winnings-value {
+  font-family: var(--font-numeric);
   font-size: var(--font-size-2xl);
   font-weight: 500;
-  color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
   font-variant-numeric: tabular-nums;
   margin-top: var(--spacing-xs);
 }
 
 .check__winnings-value--negative {
-  color: var(--color-error);
+  color: color-mix(in srgb, var(--color-error) 85%, var(--color-text));
 }
 
 /* ── Saved teams block ─────────────────── */
@@ -768,12 +785,13 @@
   row-gap: var(--spacing-xs);
   align-items: center;
   padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--check-hairline);
   gap: 10px;
 }
 
 .check__saved-teams .check__form-pos {
   text-align: center;
+  font-family: var(--font-numeric);
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -804,11 +822,12 @@
 }
 
 .check__saved-prediction-title {
-  font-weight: 600;
+  font-family: var(--font-numeric);
+  font-weight: 500;
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
   margin-bottom: var(--spacing-sm);
 }
 
@@ -820,7 +839,7 @@
 }
 
 .check__saved-row + .check__saved-row {
-  border-top: 1px dotted var(--color-border);
+  border-top: 1px dotted var(--check-hairline);
 }
 
 .check__saved-label {
@@ -842,23 +861,26 @@
 }
 
 .check__saved-outcome--correct {
-  color: var(--color-success);
-  border-color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-success) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-success) 10%, var(--color-bg-secondary));
 }
 
 .check__saved-outcome--wrong {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: color-mix(in srgb, var(--color-error) 85%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-error) 10%, var(--color-bg-secondary));
 }
 
 .check__saved-score {
+  font-family: var(--font-numeric);
   font-weight: 600;
   font-size: var(--font-size-md);
   font-variant-numeric: tabular-nums;
 }
 
 .check__saved-score--correct {
-  color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
 }
 
 .check__saved-thresholds {
@@ -876,20 +898,22 @@
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
+  font-family: var(--font-numeric);
   font-size: var(--font-size-sm);
   font-weight: 600;
-  /*color: var(--color-text-secondary);*/
   white-space: nowrap;
 }
 
 .check__saved-threshold--correct {
-  color: var(--color-success);
-  border-color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 85%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-success) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-success) 10%, var(--color-bg-secondary));
 }
 
 .check__saved-threshold--wrong {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: color-mix(in srgb, var(--color-error) 85%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-error) 10%, var(--color-bg-secondary));
 }
 
 /* ── Saved result ──────────────────────── */
@@ -906,6 +930,7 @@
 }
 
 .check__saved-result-score {
+  font-family: var(--font-numeric);
   font-weight: 600;
   font-size: var(--font-size-lg);
   font-variant-numeric: tabular-nums;
@@ -921,10 +946,11 @@
   grid-template-columns: 1fr 60px 70px 1fr 50px;
   gap: 4px;
   padding: 8px 16px;
+  font-family: var(--font-numeric);
   font-size: var(--font-size-xs);
   color: var(--color-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -933,8 +959,9 @@
   grid-template-columns: 1fr 60px 70px 1fr 50px;
   gap: 4px;
   padding: 10px 16px;
+  font-family: var(--font-numeric);
   font-size: var(--font-size-sm);
-  border-bottom: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--check-hairline);
   font-variant-numeric: tabular-nums;
 }
 
@@ -950,4 +977,28 @@
 
 .check__others-cell:first-child {
   font-weight: 600;
+}
+
+/* ── Reduced motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .check--saved,
+  .check__form-list,
+  .check__form-list--closing,
+  .check__form-row,
+  .check__outcome-hint {
+    animation: none;
+  }
+  .check__form-dot,
+  .check__form-row,
+  .check__outcome-btn,
+  .check__submit,
+  .check__delete-btn {
+    transition: none;
+  }
+  .check__form-dot:not(.check__form-dot--empty):hover,
+  .check__form-dot--active,
+  .check__form-row--active,
+  .check__submit:active {
+    transform: none;
+  }
 }
